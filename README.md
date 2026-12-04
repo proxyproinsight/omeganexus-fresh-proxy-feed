@@ -1,9 +1,7 @@
 # OmegaNexus Fresh Proxy Feed
 
 A continuously running proxy hunter: it collects public proxies from 150+ sources, re-tests every one of them around the clock, grades their anonymity, enriches them with geo/ASN data — and serves the survivors through one simple API. It also checks YOUR proxies: submit any list and get every entry graded.
-
 **Get it on RapidAPI:** https://rapidapi.com/proxyproinsight/api/omeganexus-fresh-proxy-feed
-
 Free BASIC plan included. Paid plans from $12/mo.
 
 ## What you get
@@ -38,31 +36,25 @@ RapidAPI is the primary (home) listing for /api/* calls — use your RapidAPI ke
 
 Feed (via RapidAPI):
 
-```bash
-curl "https://omeganexus-fresh-proxy-feed.p.rapidapi.com/api/proxies?limit=10" \
-  -H "X-RapidAPI-Key: YOUR_KEY" \
-  -H "X-RapidAPI-Host: omeganexus-fresh-proxy-feed.p.rapidapi.com"
-```
+    curl "https://omeganexus-fresh-proxy-feed.p.rapidapi.com/api/proxies?limit=10" \
+      -H "X-RapidAPI-Key: YOUR_KEY" \
+      -H "X-RapidAPI-Host: omeganexus-fresh-proxy-feed.p.rapidapi.com"
 
 For a filtered list, use /api/best, which supports protocol filtering:
 
-```bash
-curl "https://omeganexus-fresh-proxy-feed.p.rapidapi.com/api/best?protocol=socks5&limit=10" \
-  -H "X-RapidAPI-Key: YOUR_KEY" \
-  -H "X-RapidAPI-Host: omeganexus-fresh-proxy-feed.p.rapidapi.com"
-```
+    curl "https://omeganexus-fresh-proxy-feed.p.rapidapi.com/api/best?protocol=socks5&limit=10" \
+      -H "X-RapidAPI-Key: YOUR_KEY" \
+      -H "X-RapidAPI-Host: omeganexus-fresh-proxy-feed.p.rapidapi.com"
 
 Checker — submit a list:
 
-```bash
-curl -X POST "https://omeganexus-fresh-proxy-feed.p.rapidapi.com/api/check" \
-  -H "X-RapidAPI-Key: YOUR_KEY" \
-  -H "X-RapidAPI-Host: omeganexus-fresh-proxy-feed.p.rapidapi.com" \
-  -H "Content-Type: application/json" \
-  -d '{"proxies": ["1.2.3.4:8080", "socks5://5.6.7.8:1080"]}'
-```
+    curl -X POST "https://omeganexus-fresh-proxy-feed.p.rapidapi.com/api/check" \
+      -H "X-RapidAPI-Key: YOUR_KEY" \
+      -H "X-RapidAPI-Host: omeganexus-fresh-proxy-feed.p.rapidapi.com" \
+      -H "Content-Type: application/json" \
+      -d '{"proxies": ["1.2.3.4:8080", "socks5://5.6.7.8:1080"]}'
 
-Then poll the returned job_id at GET /api/check/{job_id} until status is "done". Bare ip:port entries are assumed to be HTTP.
+Then poll the returned job_id at GET /api/check/{job_id} until status is "done". Bare ip:port entries are auto-detected as HTTP, SOCKS5 or SOCKS4. Only public IPv4 proxy addresses are accepted.
 
 ## Free lists
 
@@ -73,11 +65,10 @@ Plain-text samples of the **delayed (free-tier) pool**, refreshed hourly by GitH
 - [`lists/socks4.txt`](lists/socks4.txt) — SOCKS4, `ip:port` per line
 - [`lists/socks5.txt`](lists/socks5.txt) — SOCKS5, `ip:port` per line
 
-These are a small, honest sample: the delayed pool is what remains once the live pool has moved on, so don't expect them to match the API. For the live pool, use the RapidAPI listing above.
+These are a small, honest sample: the delayed pool is what remains once the live pool has moved on, so files can be short — and a protocol file can occasionally be empty for an hour. That's the real state of the free pool at that moment, not a bug. For the full live feed, graded and trust-checked, use the RapidAPI listing above.
 
 ## Notes
 
 - Free tier sees a delayed pool; paid tiers see the live pool.
-- Checker results include a heuristic fraud score (0-100, lower is cleaner) based on the live test — not a guarantee of safety.
-- Every proxy is re-checked at least daily, and every proxy in the feed has passed a live test within the last 24 hours.
-- Feed entries include the proxy's own last_seen time — how fresh the data is depends on how the source reports it.
+- Checker results include a heuristic fraud score (0-100, lower is cleaner) based on the live test — it is a quality grade, not an abuse-history database.
+- Built and run by ProxyPro Insight. Questions via the RapidAPI discussion tab.
